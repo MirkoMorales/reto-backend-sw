@@ -1,0 +1,918 @@
+{
+	"info": {
+		"_postman_id": "0c30b15d-31bd-4fda-8dec-0304814cb1af",
+		"name": "retoJava",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "37439764"
+	},
+	"item": [
+		{
+			"name": "grabarCliente",
+			"item": [
+				{
+					"name": "PostCliente- 200",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "Admin123!",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Pamela\",\n  \"apellido\": \"Morales\",\n  \"edad\": 23,\n  \"fechaNacimiento\": \"2002-05-03\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/clientes",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"clientes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PostCliente- 422 Business",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "Admin123!",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Pamela\",\n  \"apellido\": \"Morales\",\n  \"edad\": 23,\n  \"fechaNacimiento\": \"2006-05-03\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/clientes",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"clientes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PostCliente- 500",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "Admin123!",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Gabriela\",\n  \"apellido\": \"Otayza\",\n  \"edad\": 30,\n  \"fechaNacimiento\": \"1995-05-05\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/clientes?forceError=true",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"clientes"
+							],
+							"query": [
+								{
+									"key": "forceError",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "traerCliente",
+			"item": [
+				{
+					"name": "getClientes- 200",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "Admin123!",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/clientes",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"clientes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getClientes- 401",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/clientes",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"clientes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getClientes- 422",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "Admin123!",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/clientes?limit=0",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"clientes"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "0"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getClientes- 500",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "Admin123!",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/clientes?forceError=true",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"clientes"
+							],
+							"query": [
+								{
+									"key": "forceError",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "traerMetrica",
+			"item": [
+				{
+					"name": "getMetricas- 200",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "Admin123!",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/clientes/metricas",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"clientes",
+								"metricas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getMetricas- 422",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "Admin123!",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/clientes/metricas?minEdad=-1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"clientes",
+								"metricas"
+							],
+							"query": [
+								{
+									"key": "minEdad",
+									"value": "-1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getMetricas- 500",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "Admin123!",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/clientes/metricas?forceError=true",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"clientes",
+								"metricas"
+							],
+							"query": [
+								{
+									"key": "forceError",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "AWS",
+			"item": [
+				{
+					"name": "grabarClienteAWS",
+					"item": [
+						{
+							"name": "200",
+							"request": {
+								"auth": {
+									"type": "basic",
+									"basic": [
+										{
+											"key": "username",
+											"value": "admin",
+											"type": "string"
+										},
+										{
+											"key": "password",
+											"value": "Admin123!",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "accept",
+										"value": "*/*"
+									},
+									{
+										"key": "Authorization",
+										"value": "Basic YWRtaW46QWRtaW4xMjMh",
+										"disabled": true
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"nombre\": \"Isabel\",\n  \"apellido\": \"Bernal\",\n  \"edad\": 30,\n  \"fechaNacimiento\": \"1995-04-24\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://reto-backend-api-env.eba-y8pzqgwy.us-east-1.elasticbeanstalk.com/clientes",
+									"protocol": "http",
+									"host": [
+										"reto-backend-api-env",
+										"eba-y8pzqgwy",
+										"us-east-1",
+										"elasticbeanstalk",
+										"com"
+									],
+									"path": [
+										"clientes"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "422",
+							"request": {
+								"auth": {
+									"type": "basic",
+									"basic": [
+										{
+											"key": "username",
+											"value": "admin",
+											"type": "string"
+										},
+										{
+											"key": "password",
+											"value": "Admin123!",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "accept",
+										"value": "*/*"
+									},
+									{
+										"key": "Authorization",
+										"value": "Basic YWRtaW46QWRtaW4xMjMh",
+										"disabled": true
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"nombre\": \"Mirko\",\n  \"apellido\": \"Morales\",\n  \"edad\": 30,\n  \"fechaNacimiento\": \"1997-04-22\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://reto-backend-api-env.eba-y8pzqgwy.us-east-1.elasticbeanstalk.com/clientes",
+									"protocol": "http",
+									"host": [
+										"reto-backend-api-env",
+										"eba-y8pzqgwy",
+										"us-east-1",
+										"elasticbeanstalk",
+										"com"
+									],
+									"path": [
+										"clientes"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "500",
+							"request": {
+								"auth": {
+									"type": "basic",
+									"basic": [
+										{
+											"key": "username",
+											"value": "admin",
+											"type": "string"
+										},
+										{
+											"key": "password",
+											"value": "Admin123!",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "accept",
+										"value": "*/*"
+									},
+									{
+										"key": "Authorization",
+										"value": "Basic YWRtaW46QWRtaW4xMjMh",
+										"disabled": true
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"nombre\": \"Mirko\",\n  \"apellido\": \"Morales\",\n  \"edad\": 30,\n  \"fechaNacimiento\": \"1995-04-22\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://reto-backend-api-env.eba-y8pzqgwy.us-east-1.elasticbeanstalk.com/clientes?forceError=true",
+									"protocol": "http",
+									"host": [
+										"reto-backend-api-env",
+										"eba-y8pzqgwy",
+										"us-east-1",
+										"elasticbeanstalk",
+										"com"
+									],
+									"path": [
+										"clientes"
+									],
+									"query": [
+										{
+											"key": "forceError",
+											"value": "true"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "extraerClienteAWS",
+					"item": [
+						{
+							"name": "200",
+							"request": {
+								"auth": {
+									"type": "basic",
+									"basic": [
+										{
+											"key": "username",
+											"value": "admin",
+											"type": "string"
+										},
+										{
+											"key": "password",
+											"value": "Admin123!",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "accept",
+										"value": "*/*",
+										"disabled": true
+									},
+									{
+										"key": "Authorization",
+										"value": "Basic YWRtaW46QWRtaW4xMjMh",
+										"disabled": true
+									}
+								],
+								"url": {
+									"raw": "http://reto-backend-api-env.eba-y8pzqgwy.us-east-1.elasticbeanstalk.com/clientes",
+									"protocol": "http",
+									"host": [
+										"reto-backend-api-env",
+										"eba-y8pzqgwy",
+										"us-east-1",
+										"elasticbeanstalk",
+										"com"
+									],
+									"path": [
+										"clientes"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "422",
+							"request": {
+								"auth": {
+									"type": "basic",
+									"basic": [
+										{
+											"key": "username",
+											"value": "admin",
+											"type": "string"
+										},
+										{
+											"key": "password",
+											"value": "Admin123!",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "accept",
+										"value": "*/*",
+										"disabled": true
+									},
+									{
+										"key": "Authorization",
+										"value": "Basic YWRtaW46QWRtaW4xMjMh",
+										"disabled": true
+									}
+								],
+								"url": {
+									"raw": "http://reto-backend-api-env.eba-y8pzqgwy.us-east-1.elasticbeanstalk.com/clientes?limit=0",
+									"protocol": "http",
+									"host": [
+										"reto-backend-api-env",
+										"eba-y8pzqgwy",
+										"us-east-1",
+										"elasticbeanstalk",
+										"com"
+									],
+									"path": [
+										"clientes"
+									],
+									"query": [
+										{
+											"key": "limit",
+											"value": "0"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "500",
+							"request": {
+								"auth": {
+									"type": "basic",
+									"basic": [
+										{
+											"key": "username",
+											"value": "admin",
+											"type": "string"
+										},
+										{
+											"key": "password",
+											"value": "Admin123!",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "accept",
+										"value": "*/*",
+										"disabled": true
+									},
+									{
+										"key": "Authorization",
+										"value": "Basic YWRtaW46QWRtaW4xMjMh",
+										"disabled": true
+									}
+								],
+								"url": {
+									"raw": "http://reto-backend-api-env.eba-y8pzqgwy.us-east-1.elasticbeanstalk.com/clientes?forceError=true",
+									"protocol": "http",
+									"host": [
+										"reto-backend-api-env",
+										"eba-y8pzqgwy",
+										"us-east-1",
+										"elasticbeanstalk",
+										"com"
+									],
+									"path": [
+										"clientes"
+									],
+									"query": [
+										{
+											"key": "forceError",
+											"value": "true"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "extraerMetricaAWS",
+					"item": [
+						{
+							"name": "200",
+							"request": {
+								"auth": {
+									"type": "basic",
+									"basic": [
+										{
+											"key": "username",
+											"value": "admin",
+											"type": "string"
+										},
+										{
+											"key": "password",
+											"value": "Admin123!",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "accept",
+										"value": "*/*",
+										"disabled": true
+									},
+									{
+										"key": "Authorization",
+										"value": "Basic YWRtaW46QWRtaW4xMjMh",
+										"disabled": true
+									}
+								],
+								"url": {
+									"raw": "http://reto-backend-api-env.eba-y8pzqgwy.us-east-1.elasticbeanstalk.com/clientes/metricas",
+									"protocol": "http",
+									"host": [
+										"reto-backend-api-env",
+										"eba-y8pzqgwy",
+										"us-east-1",
+										"elasticbeanstalk",
+										"com"
+									],
+									"path": [
+										"clientes",
+										"metricas"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "422",
+							"request": {
+								"auth": {
+									"type": "basic",
+									"basic": [
+										{
+											"key": "username",
+											"value": "admin",
+											"type": "string"
+										},
+										{
+											"key": "password",
+											"value": "Admin123!",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "accept",
+										"value": "*/*",
+										"disabled": true
+									},
+									{
+										"key": "Authorization",
+										"value": "Basic YWRtaW46QWRtaW4xMjMh",
+										"disabled": true
+									}
+								],
+								"url": {
+									"raw": "http://reto-backend-api-env.eba-y8pzqgwy.us-east-1.elasticbeanstalk.com/clientes/metricas?minEdad=-1",
+									"protocol": "http",
+									"host": [
+										"reto-backend-api-env",
+										"eba-y8pzqgwy",
+										"us-east-1",
+										"elasticbeanstalk",
+										"com"
+									],
+									"path": [
+										"clientes",
+										"metricas"
+									],
+									"query": [
+										{
+											"key": "minEdad",
+											"value": "-1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "500",
+							"request": {
+								"auth": {
+									"type": "basic",
+									"basic": [
+										{
+											"key": "username",
+											"value": "admin",
+											"type": "string"
+										},
+										{
+											"key": "password",
+											"value": "Admin123!",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "accept",
+										"value": "*/*",
+										"disabled": true
+									},
+									{
+										"key": "Authorization",
+										"value": "Basic YWRtaW46QWRtaW4xMjMh",
+										"disabled": true
+									}
+								],
+								"url": {
+									"raw": "http://reto-backend-api-env.eba-y8pzqgwy.us-east-1.elasticbeanstalk.com/clientes/metricas?forceError=true",
+									"protocol": "http",
+									"host": [
+										"reto-backend-api-env",
+										"eba-y8pzqgwy",
+										"us-east-1",
+										"elasticbeanstalk",
+										"com"
+									],
+									"path": [
+										"clientes",
+										"metricas"
+									],
+									"query": [
+										{
+											"key": "forceError",
+											"value": "true"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
